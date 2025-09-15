@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  font-family: 'Inter', sans-serif;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+.shadow-lg {
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.08);
+}
