@@ -63,25 +63,25 @@ const taskRouter = require("./routes/Task");
 
 const app = express();
 
-// Middleware
+
 app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(cors());
 
-// API Routes
+
 app.use("/api/auth", authRouter);
 app.use("/api/tasks", taskRouter);
 
-// Serve React frontend
+
 const frontendBuildPath = path.join(__dirname, "../frontend/build");
 app.use(express.static(frontendBuildPath));
 app.get("*", (req, res) => {
   res.sendFile(path.join(frontendBuildPath, "index.html"));
 });
 
-// Error handling
+
 app.use(function (req, res, next) {
   next(createError(404));
 });
