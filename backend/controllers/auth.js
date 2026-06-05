@@ -3,9 +3,7 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const https = require("https");
 
-const GOOGLE_CLIENT_ID =
-  process.env.GOOGLE_CLIENT_ID ||
-  "233134427635-da91776r1ooa1iu3hsbq0uqpacjm0oa1.apps.googleusercontent.com";
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
@@ -101,6 +99,10 @@ exports.loginUser = async (req, res) => {
 
 exports.googleAuth = async (req, res) => {
   const { credential } = req.body;
+
+  if (!GOOGLE_CLIENT_ID) {
+    return res.status(500).json({ message: "Google sign-in is not configured" });
+  }
 
   if (!credential) {
     return res.status(400).json({ message: "Google credential is required" });

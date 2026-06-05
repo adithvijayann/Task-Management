@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import API from "../api";
 
-const GOOGLE_CLIENT_ID =
-  process.env.REACT_APP_GOOGLE_CLIENT_ID ||
-  "233134427635-da91776r1ooa1iu3hsbq0uqpacjm0oa1.apps.googleusercontent.com";
+const GOOGLE_CLIENT_ID = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 
 const GOOGLE_SCRIPT_ID = "google-identity-services";
 const GOOGLE_SCRIPT_SRC = "https://accounts.google.com/gsi/client";
